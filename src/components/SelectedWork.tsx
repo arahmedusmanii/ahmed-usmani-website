@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react';
 import { Project } from '../types';
-import { portfolioProjects } from '../data/portfolioData';
+import { useData } from '../data/DataContext';
 import { ProjectModal } from './ProjectModal';
 import { soundManager } from '../utils/sound';
 
@@ -15,7 +15,11 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
   onSetCursorText, 
   onNavigateConsultation
 }) => {
+  const { data } = useData();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  // Filter only published and featured projects
+  const displayProjects = data.projects.filter((p: any) => p.published && p.featured);
 
   const handleOpenProject = (proj: Project) => {
     soundManager.playClick();
@@ -51,7 +55,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
 
         {/* 2x2 High-Impact Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {portfolioProjects.map((project, idx) => (
+          {displayProjects.map((project: any, idx: number) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
